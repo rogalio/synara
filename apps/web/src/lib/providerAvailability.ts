@@ -133,9 +133,10 @@ export function resolveAvailableProviderPreference(input: {
   const visibleInstalled = orderedStatuses.filter(
     (status) => status.available && !hiddenProviders.has(status.provider),
   );
-  const installed = visibleInstalled.length > 0
-    ? visibleInstalled
-    : orderedStatuses.filter((status) => status.available);
+  const installed =
+    visibleInstalled.length > 0
+      ? visibleInstalled
+      : orderedStatuses.filter((status) => status.available);
 
   return (
     installed.find((status) => status.authStatus !== "unauthenticated")?.provider ??

@@ -226,9 +226,7 @@ export const ProviderModelMenuItems = function ProviderModelMenuItems(
     AVAILABLE_PROVIDER_OPTIONS.toSorted((left, right) =>
       compareProvidersByOrder(providerOrder ?? [], left.value, right.value),
     ).filter((option) =>
-      props.providers?.some(
-        (provider) => provider.provider === option.value && provider.available,
-      ),
+      props.providers?.some((provider) => provider.provider === option.value && provider.available),
     ),
     hiddenProviderSet,
     protectedProviderSet,

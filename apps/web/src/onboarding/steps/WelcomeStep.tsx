@@ -1,12 +1,6 @@
 import { useState } from "react";
 
-import {
-  BotIcon,
-  ClockIcon,
-  GitForkIcon,
-  TerminalIcon,
-  type LucideIcon,
-} from "~/lib/icons";
+import { BotIcon, ClockIcon, GitForkIcon, TerminalIcon, type LucideIcon } from "~/lib/icons";
 import { cn } from "~/lib/utils";
 
 type WelcomeFeature = {
@@ -18,7 +12,7 @@ type WelcomeFeature = {
   icon: LucideIcon;
 };
 
-const WELCOME_FEATURES: ReadonlyArray<WelcomeFeature> = [
+const WELCOME_FEATURES = [
   {
     id: "agents",
     label: "Any agent",
@@ -49,11 +43,12 @@ const WELCOME_FEATURES: ReadonlyArray<WelcomeFeature> = [
     id: "automate",
     label: "Automate",
     title: "Hand off work that should keep moving",
-    description: "Schedule recurring jobs and let Synara bring you back when something needs attention.",
+    description:
+      "Schedule recurring jobs and let Synara bring you back when something needs attention.",
     highlights: ["Scheduled runs", "Background work", "Notifications"],
     icon: ClockIcon,
   },
-];
+] as const satisfies ReadonlyArray<WelcomeFeature>;
 
 export function WelcomeStep() {
   const [selectedId, setSelectedId] = useState<WelcomeFeature["id"]>("agents");
